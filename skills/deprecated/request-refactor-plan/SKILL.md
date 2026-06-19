@@ -47,13 +47,13 @@ A list of implementation decisions that were made. This can include:
 - API contracts
 - Specific interactions
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+Follow the [no file paths rule](../../_shared/NO-FILE-PATHS.md).
 
 ## Testing Decisions
 
 A list of testing decisions that were made. Include:
 
-- A description of what makes a good test (only test external behavior, not implementation details)
+- Testing approach — see [TESTING-PHILOSOPHY.md](../../_shared/TESTING-PHILOSOPHY.md)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 
