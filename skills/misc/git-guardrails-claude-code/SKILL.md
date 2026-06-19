@@ -13,7 +13,9 @@ Sets up a PreToolUse hook that intercepts and blocks dangerous git commands befo
 - `git reset --hard`
 - `git clean -f` / `git clean -fd`
 - `git branch -D`
-- `git checkout .` / `git restore .`
+- `git checkout .` / `git checkout -- .` / `git restore .` / `git restore -- .`
+
+Malformed or unparseable hook input is also blocked (fail-closed).
 
 When blocked, Claude sees a message telling it that it does not have authority to access these commands.
 
