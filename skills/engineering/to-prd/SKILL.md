@@ -5,11 +5,11 @@ description: Turn the current conversation context into a PRD and publish it to 
 
 This skill takes the current conversation context and codebase understanding and produces a PRD. Do NOT interview the user — just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
+See [issue tracker prerequisite](../../_shared/ISSUE-TRACKER-PREREQUISITE.md).
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the PRD, and respect any ADRs in the area you're touching.
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Apply [domain awareness](../../_shared/DOMAIN-AWARENESS.md) — use the project's glossary vocabulary throughout the PRD.
 
 2. Sketch out the major modules you will need to build or modify to complete the implementation. Actively look for opportunities to extract deep modules that can be tested in isolation.
 
@@ -53,15 +53,13 @@ A list of implementation decisions that were made. This can include:
 - API contracts
 - Specific interactions
 
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+Follow the [no file paths rule](../../_shared/NO-FILE-PATHS.md).
 
 ## Testing Decisions
 
 A list of testing decisions that were made. Include:
 
-- A description of what makes a good test (only test external behavior, not implementation details)
+- Testing approach — see [TESTING-PHILOSOPHY.md](../../_shared/TESTING-PHILOSOPHY.md)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 
