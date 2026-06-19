@@ -23,11 +23,21 @@ fi
 
 mkdir -p "$DEST"
 
-find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0 |
+linked=0
+collisions=0
+declare -A seen_names
+
 while IFS= read -r -d '' skill_md; do
   src="$(dirname "$skill_md")"
   name="$(basename "$src")"
   target="$DEST/$name"
+
+  if [[ -n "${seen_names[$name]:-}" ]]; then
+    echo "warning: skill name '$name' collision — '${seen_names[$name]}' already linked, skipping '$src'" >&2
+    collisions=$((collisions + 1))
+    continue
+  fi
+  seen_names[$name]="$src"
 
   if [ -e "$target" ] && [ ! -L "$target" ]; then
     rm -rf "$target"
@@ -35,4 +45,15 @@ while IFS= read -r -d '' skill_md; do
 
   ln -sfn "$src" "$target"
   echo "linked $name -> $src"
-done
+  linked=$((linked + 1))
+done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
+
+if [ "$linked" -eq 0 ]; then
+  echo "error: no skills found under $REPO/skills" >&2
+  exit 1
+fi
+
+echo "$linked skill(s) linked."
+if [ "$collisions" -gt 0 ]; then
+  echo "warning: $collisions name collision(s) detected — review skill directory names" >&2
+fi

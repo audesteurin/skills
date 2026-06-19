@@ -1,7 +1,27 @@
 #!/bin/bash
+set -euo pipefail
+
+if ! command -v jq &>/dev/null; then
+  echo "BLOCKED: jq is not installed. Cannot verify command safety." >&2
+  exit 2
+fi
 
 INPUT=$(cat)
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command')
+
+if [ -z "$INPUT" ]; then
+  echo "BLOCKED: empty input. Cannot verify command safety." >&2
+  exit 2
+fi
+
+if ! COMMAND=$(echo "$INPUT" | jq -re '.tool_input.command'); then
+  echo "BLOCKED: failed to parse input JSON. Cannot verify command safety." >&2
+  exit 2
+fi
+
+if [ -z "$COMMAND" ]; then
+  echo "BLOCKED: parsed command is empty. Cannot verify command safety." >&2
+  exit 2
+fi
 
 DANGEROUS_PATTERNS=(
   "git push"
